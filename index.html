@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shakthi Ithiri - Premium Management Engine</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="particleCanvas"></canvas>
+    
+    <div class="login-container" id="loginView">
+        <h2>🔑 Access Portal</h2>
+        <div id="errorMessage" class="error-message">Invalid Portal Access Credentials.</div>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Portal Operator Identifier</label>
+                <input type="text" id="username" class="input-box" placeholder="Username ID" required autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label for="password">Security Access Key Phrase</label>
+                <input type="password" id="password" class="input-box" placeholder="Access Password" required autocomplete="current-password">
+                <span id="togglePassword" class="toggle-password">👁</span>
+            </div>
+            <button type="submit" class="btn-primary">Authenticate Identity</button>
+        </form>
+        <div class="footer-text" style="text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 20px;">Secure Access Control Matrix Enforced</div>
+    </div>
+
+    <div class="dashboard-wrapper" id="mainView">
+        <div class="dashboard-body">
+            <div class="sidebar">
+                <div class="sidebar-brand">📖 Shakthi Portal</div>
+                <button class="sidebar-btn" id="nav-searchTab" onclick="switchTab('searchTab')">⌕ Search Engine</button>
+                <button class="sidebar-btn" id="nav-entryTab" onclick="switchTab('entryTab')">📥 Data Entry Sheet</button>
+                <button class="sidebar-btn active" id="nav-moneyTab" onclick="switchTab('moneyTab')">💵 LKR Cash Counter</button>
+                <button class="sidebar-btn" id="nav-deleteTab" onclick="switchTab('deleteTab')">🗑️ Delete Engine</button>
+                <button class="theme-switch-btn" id="themeToggleBtn" onclick="toggleThemeEngine()">🌙 Dark Mode Active</button>
+                <button class="btn-export" onclick="exportPermanentDatabaseHTML()">💾 Download Source Backup</button>
+            </div>
+            
+            <div class="main-content">
+                <div class="metrics-row">
+                    <div class="metric-card">
+                        <div class="metric-card-label">Total Asset Records</div>
+                        <div class="metric-card-value" id="metric-total">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-card-label">Page Maps Active</div>
+                        <div class="metric-card-value" id="metric-pages">0</div>
+                    </div>
+                </div>
+
+                <div id="searchTab" class="tab-panel">
+                    <div class="content-header">
+                        <h2>Live Search Matrix</h2>
+                        <p>Execute indexing calculations immediately over the internal operational registry.</p>
+                    </div>
+                    <input type="text" id="searchInput" class="search-box" placeholder="Filter rows instantly by matching Name, ID, or Page layout values...">
+                    <div class="table-card">
+                        <div class="table-wrapper">
+                            <table id="dataTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID Number</th>
+                                        <th>Registry Subject Name</th>
+                                        <th>Mapped Page</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableBody"></tbody>
+                            </table>
+                        </div>
+                        <div id="noResults" class="no-results">No registry assets match the requested filter query.</div>
+                    </div>
+                </div>
+
+                <div id="entryTab" class="tab-panel">
+                    <div class="content-header">
+                        <h2>Data Entry Sheet</h2>
+                        <p>Safely structure and commit an authorized data record layout entry into memory storage.</p>
+                    </div>
+                    <div class="form-sheet-card">
+                        <div id="successMessage" class="success-message">Asset row successfully mounted into live environment state and saved!</div>
+                        <form id="dataEntryForm">
+                            <div class="form-group">
+                                <label for="newIdNo">Assigned Asset ID No</label>
+                                <input type="text" id="newIdNo" class="input-box" placeholder="Optional (e.g. 36450)">
+                            </div>
+                            <div class="form-group">
+                                <label for="newName">Subject Identity Title Name</label>
+                                <input type="text" id="newName" class="input-box" placeholder="e.g. RATNAYAKE RAMP" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newPage">Document Leaf Index Mapping (Page)</label>
+                                <input type="text" id="newPage" class="input-box" placeholder="e.g. 142 or S09-50" required>
+                            </div>
+                            <button type="submit" class="btn-primary" style="margin-top:15px;">Inject Entry Record</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="moneyTab" class="tab-panel active">
+                    <div class="content-header">
+                        <h2>Advanced LKR Cash Counter Engine</h2>
+                        <p>Calculate system cash streams with high-precision physics tracking, structural odometer loops, and history ledger cards.</p>
+                    </div>
+                    <div class="total-display" id="totalDisplayPanel">
+                        <h3>Grand Total Asset Balance</h3>
+                        <div class="amount" id="grandTotal">Rs. 0.00</div>
+                        <div class="word-representation" id="totalInWords">Zero Rupees Only</div>
+                        <div class="total-display-glow-bar" id="loadVolumeGlowBar"></div>
+                    </div>
+                    <div class="section-title">Currency Banknotes</div>
+                    <div class="denominations-grid" id="notesGrid"></div>
+                    <div class="section-title">Government Issued Coins</div>
+                    <div class="denominations-grid" id="coinsGrid"></div>
+                    
+                    <div class="counter-actions">
+                        <div class="note-counter-summary" id="countSummary" style="color: var(--text-muted); font-weight: 600;">Total Items Counted: 0 units</div>
+                        <div class="btn-group">
+                            <button class="btn-primary btn-counter-clear" onclick="clearAllCounterInputs()">Reset Fields</button>
+                            <button class="btn-primary btn-counter-save" onclick="saveCounterRecord()">Commit Ledger Log</button>
+                        </div>
+                    </div>
+                    
+                    <div class="report-utility-card">
+                        <div style="display: flex; flex-direction: column; gap: 5px;">
+                            <span style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; color: var(--text-muted);">Monthly Reporting Core</span>
+                            <span style="font-size: 14px; color: var(--text-main); font-weight: 500;">Select Target Extraction Parameters:</span>
+                        </div>
+                        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                            <select id="reportMonthSelect" class="report-select"></select>
+                            <button class="btn-report-dl" onclick="downloadMonthlyPDFReport()">
+                                <span>📊</span> Download PDF Audit Report
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-card" style="margin-top: 40px; padding: 25px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h3 style="margin: 0; color: var(--text-main); font-size: 1.1rem; font-weight: 700;">Secure Balance Sheet History Ledger</h3>
+                            <button class="btn-delete-all" onclick="secureClearPermanentHistory()">Purge All History</button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date & Time Timestamp</th>
+                                        <th>Total Items</th>
+                                        <th>Grand Total Valuation</th>
+                                        <th style="width: 70px; text-align: center;">Execution</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="historyBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="deleteTab" class="tab-panel">
+                    <div class="content-header">
+                        <h2>Row Deletion Console</h2>
+                        <p>Destructure tracking points directly from live active monitoring frames.</p>
+                    </div>
+                    <div class="table-card">
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID Number</th>
+                                        <th>Subject Identity Title Name</th>
+                                        <th>Page Link</th>
+                                        <th style="text-align: center; width: 120px;">Execution</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="deleteTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
